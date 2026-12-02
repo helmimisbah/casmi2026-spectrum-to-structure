@@ -1,0 +1,26 @@
+# Competition data and derived artefacts are not redistributed
+data/
+*.parquet
+*.npz
+*.npy
+*.csv
+!docs/**/*.csv
+
+# Trained models (published as Kaggle datasets instead)
+models/
+*.pt
+*.pth
+ranker_*.txt
+
+# Wheels
+*.whl
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+
+# Notebooks
+.ipynb_checkpoints/

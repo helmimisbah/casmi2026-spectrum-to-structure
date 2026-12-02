@@ -1,0 +1,12 @@
+# The scorer pins RDKit 2026.03.3; structure keys must be computed with the same version.
+rdkit==2026.3.3
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+lightgbm
+torch
+tqdm
+pyyaml
+pytest

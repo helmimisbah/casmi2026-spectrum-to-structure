@@ -1,0 +1,48 @@
+# Settings used by the final submissions (SUB-04 and SUB-08).
+
+candidates:
+  ppm_window: 10.0            # +/- ppm around the neutral mass
+  top_k: 25                   # candidates submitted per molecule
+  filler_smiles: "CCO"        # pads lists shorter than top_k
+
+spectrum_cleaning:
+  fragment_tol_da: 0.02       # peak matching tolerance for greedy cosine
+  max_peaks: 100              # keep the most intense peaks
+  min_rel_intensity: 0.01     # drop peaks below 1% of the base peak
+  precursor_margin_da: 1.5    # drop peaks at or above precursor m/z - margin
+
+analog_search:
+  bin_width: 0.1              # Da, binned prefilter
+  max_mz: 1300.0
+  top_k_spectra: 200          # rescored with exact greedy cosine
+  n_anchors: 50               # anchor structures per molecule
+  power: 1.0                  # score = max(cosine^power * Tanimoto)
+
+fingerprint:
+  type: morgan
+  radius: 2
+  n_bits: 2048
+
+fpnet:                        # FPNET-03 configuration
+  input_dim: 1814             # 1,300 peak bins + 500 neutral-loss bins + metadata
+  d_hidden: 2048
+  n_layers: 3
+  dropout: 0.3
+  epochs: 30
+  batch: 2048
+  lr: 0.001
+  weight_decay: 0.0001
+  patience: 4
+  inner_val_frac: 0.05
+  n_folds: 5                  # folds = md5(match_key) % 5
+
+ranker:                       # LightGBM lambdarank
+  n_estimators: 2000
+  learning_rate: 0.05
+  num_leaves: 31
+  min_child_samples: 50
+  subsample: 0.8
+  colsample_bytree: 0.8
+  early_stopping_rounds: 50
+  near_duplicate_cosine: 0.99 # hide copies of the query spectrum from training references
+  n_bags: 5                   # SUB-08: mean of within-molecule z-scores
